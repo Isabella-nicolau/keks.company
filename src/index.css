@@ -1,0 +1,233 @@
+@import "tailwindcss";
+
+/* ==========================================================================
+   Fontes hospedadas no próprio site (public/fontes) — carregam rápido e
+   não dependem do Google Fonts.
+   ========================================================================== */
+@font-face {
+  font-family: "Anton";
+  font-style: normal;
+  font-weight: 400;
+  font-display: swap;
+  src: url("/fontes/anton-latin.woff2") format("woff2");
+  unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC,
+    U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215,
+    U+FEFF, U+FFFD;
+}
+@font-face {
+  font-family: "Anton";
+  font-style: normal;
+  font-weight: 400;
+  font-display: swap;
+  src: url("/fontes/anton-latin-ext.woff2") format("woff2");
+  unicode-range: U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304,
+    U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C0,
+    U+2113, U+2C60-2C7F, U+A720-A7FF;
+}
+@font-face {
+  font-family: "Archivo";
+  font-style: normal;
+  font-weight: 400 900;
+  font-display: swap;
+  src: url("/fontes/archivo-latin.woff2") format("woff2");
+  unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC,
+    U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215,
+    U+FEFF, U+FFFD;
+}
+@font-face {
+  font-family: "Archivo";
+  font-style: normal;
+  font-weight: 400 900;
+  font-display: swap;
+  src: url("/fontes/archivo-latin-ext.woff2") format("woff2");
+  unicode-range: U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304,
+    U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C0,
+    U+2113, U+2C60-2C7F, U+A720-A7FF;
+}
+@font-face {
+  font-family: "Archivo";
+  font-style: italic;
+  font-weight: 400 900;
+  font-display: swap;
+  src: url("/fontes/archivo-italico-latin.woff2") format("woff2");
+  unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC,
+    U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215,
+    U+FEFF, U+FFFD;
+}
+@font-face {
+  font-family: "Archivo";
+  font-style: italic;
+  font-weight: 400 900;
+  font-display: swap;
+  src: url("/fontes/archivo-italico-latin-ext.woff2") format("woff2");
+  unicode-range: U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304,
+    U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C0,
+    U+2113, U+2C60-2C7F, U+A720-A7FF;
+}
+
+/* ==========================================================================
+   KEKS COMPANY ® — sistema visual
+   ► PRA EDITAR AS CORES DA MARCA, MEXA SÓ AQUI EMBAIXO.
+   ========================================================================== */
+@theme {
+  /* Paleta oficial */
+  --color-preto: #000000;      /* fundo dominante */
+  --color-branco: #ffffff;     /* texto e contraste */
+  --color-spray: #e4322b;      /* vermelho de destaque (usar com moderação) */
+  --color-fumaca: #1a1a1a;     /* fundo secundário */
+  --color-fumaca-2: #2e2e2e;   /* cards e bordas */
+
+  /* Tipografia */
+  --font-display: "Anton", "Archivo", "Arial Narrow", system-ui, sans-serif;
+  --font-corpo: "Archivo", ui-sans-serif, system-ui, sans-serif;
+
+  /* Animações */
+  --animate-marquee: marquee 28s linear infinite;
+  --animate-marquee-lento: marquee 55s linear infinite;
+  --animate-tremida: tremida 0.35s ease-in-out;
+  --animate-sobe: sobe 0.5s cubic-bezier(0.2, 0.9, 0.2, 1) both;
+}
+
+@keyframes marquee {
+  from { transform: translateX(0); }
+  to { transform: translateX(-50%); }
+}
+@keyframes tremida {
+  0%, 100% { transform: translate(0, 0) rotate(0deg); }
+  25% { transform: translate(-2px, 1px) rotate(-1.5deg); }
+  50% { transform: translate(2px, -1px) rotate(1.5deg); }
+  75% { transform: translate(-1px, -1px) rotate(-0.8deg); }
+}
+@keyframes sobe {
+  from { opacity: 0; transform: translateY(18px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+/* --------------------------------------------------------------------------
+   Base
+   -------------------------------------------------------------------------- */
+@layer base {
+  html {
+    scroll-behavior: smooth;
+    -webkit-tap-highlight-color: transparent;
+  }
+
+  body {
+    background-color: var(--color-preto);
+    color: var(--color-branco);
+    font-family: var(--font-corpo);
+    overflow-x: clip;
+    /* trama fina de "papel de cartaz" por cima do preto */
+    background-image:
+      repeating-linear-gradient(
+        90deg,
+        rgba(255, 255, 255, 0.018) 0px,
+        rgba(255, 255, 255, 0.018) 1px,
+        transparent 1px,
+        transparent 3px
+      );
+  }
+
+  ::selection {
+    background: var(--color-spray);
+    color: var(--color-branco);
+  }
+
+  /* Barra de rolagem com cara de rua */
+  ::-webkit-scrollbar { width: 10px; height: 10px; }
+  ::-webkit-scrollbar-track { background: #000; }
+  ::-webkit-scrollbar-thumb { background: var(--color-fumaca-2); border: 2px solid #000; }
+  ::-webkit-scrollbar-thumb:hover { background: var(--color-spray); }
+
+  :focus-visible {
+    outline: 3px solid var(--color-spray);
+    outline-offset: 2px;
+  }
+
+  /* Respeita quem pediu menos movimento no sistema */
+  @media (prefers-reduced-motion: reduce) {
+    *, *::before, *::after {
+      animation-duration: 0.001ms !important;
+      animation-iteration-count: 1 !important;
+      transition-duration: 0.001ms !important;
+      scroll-behavior: auto !important;
+    }
+  }
+}
+
+/* --------------------------------------------------------------------------
+   Utilitários da marca
+   -------------------------------------------------------------------------- */
+@utility display {
+  font-family: var(--font-display);
+  font-weight: 400;
+  letter-spacing: -0.02em;
+  line-height: 0.82;
+  text-transform: uppercase;
+}
+
+/* Inclinação agressiva do logotipo */
+@utility obliqua {
+  transform: skewX(-9deg);
+}
+
+/* "COMPANY" — letras bem espaçadas, igual ao logo */
+@utility company {
+  letter-spacing: 0.62em;
+  text-indent: 0.62em;
+  font-family: var(--font-corpo);
+  font-weight: 900;
+  text-transform: uppercase;
+}
+
+/* Contorno de adesivo: traço branco grosso + sombra dura (sem blur) */
+@utility sticker {
+  border: 3px solid var(--color-branco);
+  box-shadow: 6px 6px 0 0 var(--color-preto);
+}
+
+@utility sticker-spray {
+  border: 3px solid var(--color-branco);
+  box-shadow: 6px 6px 0 0 var(--color-spray);
+}
+
+/* Texto vazado (só contorno) */
+@utility vazado {
+  color: transparent;
+  -webkit-text-stroke: 2px var(--color-branco);
+  paint-order: stroke fill;
+}
+
+@utility vazado-fino {
+  color: transparent;
+  -webkit-text-stroke: 1px rgba(255, 255, 255, 0.45);
+  paint-order: stroke fill;
+}
+
+/* Grão / ruído analógico por cima das seções */
+@utility grao {
+  position: relative;
+  isolation: isolate;
+}
+@utility grao-camada {
+  position: absolute;
+  inset: 0;
+  z-index: 50;
+  pointer-events: none;
+  opacity: 0.16;
+  mix-blend-mode: overlay;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='220' height='220'%3E%3Cfilter id='r'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='3' stitchTiles='stitch'/%3E%3CfeColorMatrix type='saturate' values='0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23r)'/%3E%3C/svg%3E");
+}
+
+/* Corte diagonal tipo fita adesiva/rasgo */
+@utility rasgo-topo {
+  clip-path: polygon(0 2.2vw, 100% 0, 100% 100%, 0 100%);
+}
+
+/* Esconde barra de rolagem em carrosséis */
+@utility sem-barra {
+  scrollbar-width: none;
+}
+@utility sem-barra-webkit {
+  &::-webkit-scrollbar { display: none; }
+}

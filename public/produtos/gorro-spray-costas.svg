@@ -1,0 +1,27 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 800" width="800" height="800">
+
+  <defs>
+    <filter id="grao"><feTurbulence type="fractalNoise" baseFrequency="0.9" numOctaves="3"/><feColorMatrix type="saturate" values="0"/></filter>
+    <linearGradient id="luz" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#4a4a4a"/><stop offset="100%" stop-color="#242424"/>
+    </linearGradient>
+  </defs>
+  <rect width="800" height="800" fill="url(#luz)"/>
+  <g opacity="0.10" stroke="#ffffff" stroke-width="6" fill="none" stroke-linecap="round">
+    <path d="M60 690 q40 -60 80 -10 t70 -30"/>
+    <path d="M600 120 l60 -50 l-10 60 l70 -20"/>
+  </g>
+  <rect width="800" height="800" filter="url(#grao)" opacity="0.16"/>
+
+  <g>
+    <path d="M230 460 Q230 250 400 250 Q570 250 570 460 Z" fill="#c62a24" stroke="#111111" stroke-width="7" stroke-linejoin="round"/>
+    <path d="M230 460 Q400 500 570 460 Q640 470 660 530 Q470 585 230 540 Z" fill="#8e1c18" stroke="#111111" stroke-width="7" stroke-linejoin="round"/>
+    <circle cx="400" cy="258" r="16" fill="#8e1c18" stroke="#111111" stroke-width="6"/>
+  </g>
+
+
+  <g transform="translate(400 400) skewX(-8)">
+    <text x="0" y="0" text-anchor="middle" font-family="'Arial Narrow', Impact, sans-serif"
+      font-weight="700" font-size="46" fill="#111111" letter-spacing="1">STREET</text>
+  </g>
+</svg>
